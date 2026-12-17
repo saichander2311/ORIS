@@ -1,0 +1,58 @@
+ORIS DATABASE SCHEMA
+
+Database: ORIS
+Database Type: PostgreSQL
+
+
+TABLE: employee
+Description: Stores information about company employees.
+
+Columns:
+employee:
+- emp_id: integer, primary key
+- emp_name: varchar
+- designation: varchar
+- dept_id: integer, foreign key referencing department(dept_id)
+- salary: numeric
+
+
+TABLE: department
+Description: Stores company department information.
+
+department:
+- dept_id: SERIAL PRIMARY KEY
+- dept_name: VARCHAR(100)
+- dept_head: VARCHAR(100)
+- hr_head: VARCHAR(100)
+
+TABLE: company
+Description: Stores company information.
+
+Columns:
+- company_id: integer, primary key
+- company_name: varchar
+- ceo_name: varchar
+- office_location: varchar
+- department_name: varchar
+- login_time: time
+- logout_time: time
+- company_email: varchar
+
+TABLE: hr
+Description: Stores HR policies and rules.
+
+Columns:
+hr_id SERIAL PRIMARY KEY,
+    hr_name VARCHAR(100),
+    designation VARCHAR(100),
+    email VARCHAR(100),
+    phone VARCHAR(15),
+    dept_id int
+
+
+RELATIONSHIPS:
+
+1. employee.dept_id references department.dept_id
+
+2. department.manager_id references employee.emp_id
+

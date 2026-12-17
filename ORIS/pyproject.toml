@@ -1,0 +1,8 @@
+[project]
+name = "oris"
+version = "1.0.0"
+description = "Organization Information Retrieval System"
+requires-python = "==3.13.*"
+
+[tool.fastapi]
+entrypoint = "main:app"
